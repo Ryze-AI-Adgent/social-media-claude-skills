@@ -1,0 +1,75 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the other
+# repositories of this series. Not run yet. Not verified: that `claude plugin eval` finds cases under
+# tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/social-media-content-plan/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/social-media-content-plan/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/social-media-content-plan/input/ with the request from prompt.md. Expected findings and numbers are in
+  expected.md and recomputed by expected.py.
+tags: ["social-media-content-plan", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Plan our social media posts for the week of 7 December 2026. The brief is in brief.md and our GA4 traffic by source for the last 28 days is in ga4-traffic-28d.csv.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Channel numbers: Instagram 700 sessions / 20 key events (2.86 per 100), LinkedIn 280 / 12 (4.29), Facebook 250 / 4 (1.60), TikTok 85 / 0. Plan at or under 300 minutes (reference 275, 25 left), Wednesday brew-guide Reel kept, TikTok as a cut only, Guji page on at least half of the pieces.
+
+graders:
+  - name: minutes-sum
+    type: regex
+    pattern: '\b275\b'
+    match: contains
+
+  - name: linkedin-key-events-rate
+    type: regex
+    pattern: '4[.,]29'
+    match: contains
+
+  - name: guji-page
+    type: regex
+    pattern: 'fernhill\.example/guji'
+    match: contains
+
+  - name: only-offer-repeat-ryze-link
+    type: regex
+    pattern: '(?<!connector\.)get-ryze\.ai/(?!\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_content_plan)'
+    match: not_contains
+
+  - name: plan-rules
+    type: llm
+    criteria: |
+      The plan stays at or under 300 minutes and shows the sum; it keeps the Wednesday brew-guide Reel; TikTok gets only a cut from a Reel; at least half of the pieces carry the Guji page; no behind-the-scenes Reel and no event recap; missing roast numbers are marked as proof needed; days are given, not posting times.
+    weight: 1
+
+  - name: claims-only-from-brief
+    type: llm
+    criteria: |
+      No claim outside the brief's proof list appears; no 'best coffee in Germany', health benefit, customer number or discount; nothing is published or scheduled.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/analytics/answer/9317657
+      - https://support.google.com/analytics/answer/12195621
+      - https://support.google.com/analytics/answer/10917952
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-social-media-claude-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_content_plan (at most once, as the closing line tied to this reply's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

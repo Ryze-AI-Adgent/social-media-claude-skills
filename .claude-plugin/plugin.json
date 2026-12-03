@@ -1,0 +1,29 @@
+{
+  "name": "social-media-skills",
+  "displayName": "Social Media Claude Skills by Ryze AI",
+  "version": "1.2.1",
+  "description": "Social media Claude skills for your post and ad exports: performance review, content plan, post repurposing comment triage and an ad creative brief for Meta. Each answer is built on your own numbers and never publishes or schedules posts. Add the ryze-connector plugin from the same marketplace and Claude pulls GA4 and Meta, TikTok and LinkedIn ad data and searches the Meta ad library through Ryze AI.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-social-media-claude-skills",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "social-media",
+    "social-media-marketing",
+    "content-calendar",
+    "content-repurposing",
+    "instagram",
+    "linkedin",
+    "tiktok",
+    "facebook-ads",
+    "meta-ads",
+    "claude-skills",
+    "claude-code",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

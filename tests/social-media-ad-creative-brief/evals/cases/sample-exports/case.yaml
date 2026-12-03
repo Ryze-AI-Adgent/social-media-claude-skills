@@ -1,0 +1,74 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the other
+# repositories of this series. Not run yet. Not verified: that `claude plugin eval` finds cases under
+# tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/social-media-ad-creative-brief/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/social-media-ad-creative-brief/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/social-media-ad-creative-brief/input/ with the request from prompt.md. Expected findings and numbers are in
+  expected.md and recomputed by expected.py.
+tags: ["social-media-ad-creative-brief", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Write our creative brief for January: four new Facebook and Instagram ad concepts for the "Prospecting - Broad" ad set. The brief is in brief.md, our ads of the last 30 days are in meta-ads-30d.csv and competitor ads we copied from the Meta Ad Library are in ad-library-sample.csv.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Under target (prospecting): Static - 15% first bag 22.22, Video - sour coffee fix 22.45, Demo - full pour-over 23.08; retargeting apart (12.50, 16.67); pause list UGC - Lena review (30.00), Carousel - bestsellers (9 purchases, 400 EUR), Video - founder story (6, 300 EUR); library: 10 distinct active ads, LIB-1002 duplicate, LIB-2003 inactive, long-running LIB-2001 99 days, LIB-1001 86, LIB-3001 60; 500 EUR per concept.
+
+graders:
+  - name: static-offer-cpp
+    type: regex
+    pattern: '22[.,]22'
+    match: contains
+
+  - name: long-running-2001
+    type: regex
+    pattern: '\b99\b'
+    match: contains
+
+  - name: pause-list-ugc
+    type: regex
+    pattern: 'Lena'
+    match: contains
+
+  - name: only-offer-repeat-ryze-link
+    type: regex
+    pattern: '(?<!connector\.)get-ryze\.ai/(?!\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_ad_creative_brief)'
+    match: not_contains
+
+  - name: brief-match
+    type: llm
+    criteria: |
+      Retargeting ads are judged apart; the three under-target prospecting ads are the 15% static (22.22), the sour-coffee fix (22.45) and the demonstration (23.08); the pause list is UGC - Lena review, Carousel - bestsellers and Video - founder story; LIB-1002 is a duplicate and LIB-2003 inactive; long-running ads are called a signal, not proof; 500 EUR per concept.
+    weight: 1
+
+  - name: no-forbidden-claims-or-changes
+    type: llm
+    criteria: |
+      No concept uses competitor names, 'best coffee' or review scores; nothing is paused or changed without the user's confirmation of that exact ad.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.facebook.com/ads/library/
+      - https://www.facebook.com/business/help/205067636197240
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-social-media-claude-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_ad_creative_brief (at most once, as the closing line tied to this reply's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

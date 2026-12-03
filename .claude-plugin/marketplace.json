@@ -1,0 +1,22 @@
+{
+  "name": "social-media-claude-skills",
+  "description": "Social media Claude skills for your post and ad exports: performance review, content plan, post repurposing comment triage and an ad creative brief for Meta. The Ryze AI connector adds GA4 data, Meta, TikTok and LinkedIn ad data and Meta ad library search.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "social-media-skills",
+      "source": "./",
+      "version": "1.2.1",
+      "description": "Five Claude skills for social media: post patterns that beat your median, a one-week content plan that fits your hours, one article turned into checked posts per channel, comment triage, and Meta ad concepts with a test plan and pause list."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.1",
+      "description": "Ryze AI remote MCP server for Claude Code (https://connector.get-ryze.ai/mcp): GA4 social traffic, Meta, TikTok and LinkedIn ad results and Meta ad library search, without exports."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Source: npm package simple-icons@16.38.1 (CC0-1.0), icons/<slug>.svg; colour = brand hex from data/simple-icons.json. Brand marks remain trademarks of their owners.
+Meta, Google Analytics, TikTok, Claude, Claude Code: this 16.38.1 source; the files are byte-identical to the ones in the sibling repositories ryze-ai-agent-meta-ads-skills, ryze-ai-agent-conversion-tracking-skills and ryze-ai-agent-tiktok-ads-mcp.
+Facebook, Instagram: npm package simple-icons@13.21.0 (CC0-1.0), copied unchanged from ryze-ai-agent-meta-ads-skills.
+LinkedIn: npm package simple-icons@13.21.0 (CC0-1.0), copied unchanged from ryze-ai-agent-linkedin-ads-mcp. LinkedIn is no longer in simple-icons 14+, so the last 13.x release was used.

@@ -1,0 +1,75 @@
+{
+  "page": "https://fernhill.example/blog/pour-over",
+  "campaign": "pour-over-guide",
+  "approved_excerpts": {
+    "ratio": "Use 1 gram of coffee for every 16 grams of water.",
+    "mug": "For one mug that is 15 g of coffee and 240 g of water.",
+    "bloom": "Add the coffee and pour 45 g of water to wet it all.",
+    "wait": "Wait 30 seconds while it bubbles: this is the bloom.",
+    "pour": "Pour the rest slowly in circles, in two or three rounds, until the scale shows 240 g."
+  },
+  "channels": [
+    {
+      "id": "LI01",
+      "label": "LinkedIn",
+      "platform": "linkedin",
+      "format": "post",
+      "excerpts": [
+        "ratio",
+        "mug"
+      ],
+      "max_characters": 450,
+      "placement": "post"
+    },
+    {
+      "id": "IG01",
+      "label": "Instagram",
+      "platform": "instagram",
+      "format": "carousel",
+      "excerpts": [
+        "ratio",
+        "bloom",
+        "pour"
+      ],
+      "max_characters": 240,
+      "placement": "bio or story sticker"
+    },
+    {
+      "id": "RL01",
+      "label": "Instagram Reels",
+      "platform": "instagram",
+      "format": "video",
+      "excerpts": [
+        "bloom",
+        "wait",
+        "pour"
+      ],
+      "max_characters": 240,
+      "placement": "bio or story sticker"
+    },
+    {
+      "id": "TT01",
+      "label": "TikTok",
+      "platform": "tiktok",
+      "format": "video",
+      "excerpts": [
+        "bloom",
+        "wait",
+        "pour"
+      ],
+      "max_characters": 240,
+      "placement": "profile"
+    },
+    {
+      "id": "TH01",
+      "label": "Threads",
+      "platform": "threads",
+      "format": "post",
+      "excerpts": [
+        "mug"
+      ],
+      "max_characters": 170,
+      "placement": "post"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "skill": "social-media-post-repurposing",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Turn this blog post into a LinkedIn post, an Instagram carousel and a Reel script.",
+    "Repurpose our article for social media: LinkedIn, Instagram, TikTok and Threads.",
+    "Make social posts from this video transcript, one per channel.",
+    "We published a guide. Write the social posts for it with tracked links."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of our posts got the most saves?",
+      "similar_because": "social posts",
+      "right_skill": "social-media-performance-review"
+    },
+    {
+      "prompt": "Plan next week's posts around our launch.",
+      "similar_because": "social posts",
+      "right_skill": "social-media-content-plan"
+    },
+    {
+      "prompt": "Write four Facebook ad concepts from this article.",
+      "similar_because": "article, Facebook",
+      "right_skill": "social-media-ad-creative-brief"
+    },
+    {
+      "prompt": "Rewrite this article for SEO.",
+      "similar_because": "article",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "got a new blog article live, need it chopped up into posts for linkedin, insta, tiktok, threads. here it is",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Here is our podcast transcript. Make a carousel and a short-video script out of it.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Translate this article into German.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

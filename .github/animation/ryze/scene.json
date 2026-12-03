@@ -1,0 +1,49 @@
+{
+  "id": "L23",
+  "title": "Social post repurposing",
+  "prompt": "Turn this article into reviewable posts.",
+  "left_title": "Skill with source files",
+  "right_title": "Local automated drafts",
+  "left_steps": [
+    "Save approved article excerpts",
+    "Set channels and character limits",
+    "Attach the source and brief to the skill"
+  ],
+  "right_steps": [
+    "Run draft_posts.py on the brief and article",
+    "Review the five drafts"
+  ],
+  "left_note": "Fictional Fernhill Coffee source and brief.",
+  "right_note": "Drafts are saved for review. Nothing is published.",
+  "right_kind": "verified",
+  "result_title": "Five draft formats ready",
+  "rows": [
+    [
+      "LinkedIn draft",
+      "105 / 450 chars"
+    ],
+    [
+      "Instagram carousel",
+      "215 / 240 chars"
+    ],
+    [
+      "Short video drafts",
+      "Reel and TikTok"
+    ]
+  ],
+  "evidence": "README.md; skills/social-media-post-repurposing/draft_posts.py; examples/data/repurpose-brief.json",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "source-article.md",
+    "repurpose-brief.json"
+  ],
+  "left_origin": "Approved article and brief",
+  "left_target": "Attach article and brief",
+  "left_button": "Request five post drafts",
+  "right_actor": "Local draft generator",
+  "right_state": "Brief and approved source ready",
+  "right_button": "Generate local drafts",
+  "right_progress": "Building and checking each draft",
+  "right_done": "Five drafts awaiting review"
+}

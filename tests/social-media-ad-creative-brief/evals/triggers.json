@@ -1,0 +1,53 @@
+{
+  "skill": "social-media-ad-creative-brief",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Write a creative brief for new Meta ads: here are our ad results and competitor ads from the Ad Library.",
+    "What Facebook and Instagram ad concepts should we test next month? Ads Manager export attached.",
+    "Give me four new ad angles for Meta based on what works for us and what competitors keep running.",
+    "Our cost per purchase target is 25 EUR. Which ads should we pause and what creatives should we test instead?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of our organic Instagram posts got the most saves?",
+      "similar_because": "Instagram, performance",
+      "right_skill": "social-media-performance-review"
+    },
+    {
+      "prompt": "Plan our organic posts for next week.",
+      "similar_because": "social media, plan",
+      "right_skill": "social-media-content-plan"
+    },
+    {
+      "prompt": "Set up a new Meta campaign with a 50 EUR daily budget.",
+      "similar_because": "Meta ads",
+      "right_skill": "none (the skill does not create campaigns)"
+    },
+    {
+      "prompt": "Map every angle our five competitors use in the Meta Ad Library.",
+      "similar_because": "Meta Ad Library",
+      "right_skill": "none (a library-only teardown)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "cpp target 25 eur, 2k test budget, need 4 new fb/ig concepts. our ad export + some competitor ads attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Based on these Meta results, what should our next round of video ads say?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write a LinkedIn post about our new roast.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

@@ -1,0 +1,53 @@
+{
+  "skill": "social-media-content-plan",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Plan our social media posts for next week: brief attached, 5 hours of production time.",
+    "Make a one-week content calendar for Instagram, LinkedIn and TikTok around our product launch.",
+    "We have 4 hours a week for social. What should we post, where and when?",
+    "Draft next week's social plan from this brief and our GA4 traffic by source."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of our posts last month worked best?",
+      "similar_because": "social media, posts",
+      "right_skill": "social-media-performance-review"
+    },
+    {
+      "prompt": "Turn this article into five posts.",
+      "similar_because": "social posts",
+      "right_skill": "social-media-post-repurposing"
+    },
+    {
+      "prompt": "Plan four Meta ad concepts for January.",
+      "similar_because": "plan, Instagram",
+      "right_skill": "social-media-ad-creative-brief"
+    },
+    {
+      "prompt": "Plan our editorial calendar for the blog next quarter.",
+      "similar_because": "content calendar",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "launch week for our new coffee, one person doing social, 5h total. what goes out on which channel?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Here is our brief. Put together the posts for Monday to Friday across our four channels.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Why did our Reel reach drop last week?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

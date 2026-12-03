@@ -1,0 +1,53 @@
+{
+  "skill": "social-media-performance-review",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which of our Instagram and LinkedIn posts actually work? Post export attached.",
+    "Review our social media performance for the last two months: here are the post analytics exports.",
+    "Our Reels get very different saves. Which content types beat our average?",
+    "Compare our post types on LinkedIn and Instagram and tell me what to post more of."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Plan our posts for next week.",
+      "similar_because": "social media, posts",
+      "right_skill": "social-media-content-plan"
+    },
+    {
+      "prompt": "Turn this blog article into a LinkedIn post and a carousel.",
+      "similar_because": "social posts",
+      "right_skill": "social-media-post-repurposing"
+    },
+    {
+      "prompt": "Which of our Facebook ads have the lowest cost per purchase?",
+      "similar_because": "Facebook, performance",
+      "right_skill": "social-media-ad-creative-brief"
+    },
+    {
+      "prompt": "Find mentions of our brand on Twitter this week.",
+      "similar_because": "social media",
+      "right_skill": "none (social listening is out of scope)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "our tiktok and insta numbers are all over the place, which posts are actually doing well vs our normal? csv attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Here are 60 days of LinkedIn page analytics. What kind of posts get clicks?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Schedule these five posts for Monday to Friday.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

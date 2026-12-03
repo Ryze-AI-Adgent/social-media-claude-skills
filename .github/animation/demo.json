@@ -1,0 +1,29 @@
+{
+  "title": "Social media Claude skills",
+  "mode": "Local files / synthetic example",
+  "command": "python skills/social-media-post-repurposing/draft_posts.py tests/social-media-post-repurposing/input/source-article.md examples/data/repurpose-brief.json",
+  "result": [
+    [
+      "green",
+      "LI01 | LinkedIn | post | 105/450 characters"
+    ],
+    [
+      "green",
+      "IG01 | Instagram | carousel | 215/240 characters"
+    ],
+    [
+      "green",
+      "RL01 | Instagram Reels | video | 215/240 characters"
+    ],
+    [
+      "green",
+      "TT01 | TikTok | video | 215/240 characters"
+    ],
+    [
+      "green",
+      "TH01 | Threads | post | 54/170 characters"
+    ]
+  ],
+  "footer": "Verified stdout excerpt. Full command and sample files in README.",
+  "exit_code": 0
+}

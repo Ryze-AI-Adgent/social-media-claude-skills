@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Triage CSV comments on our organic Instagram posts and draft only routine answers.",
+    "Group the exported comment threads and route refund or data exposure reports to the right owner."
+  ],
+  "should_not_trigger": [
+    "Write a carousel from this article.",
+    "Rank Meta ad concepts by ROAS."
+  ],
+  "holdout": [
+    "Duplicate IDs include a private order number and unresolved reply state; return a redacted queue."
+  ],
+  "scope": "Repository regression fixtures visible to authors. Separate from the research confirmation panel."
+}

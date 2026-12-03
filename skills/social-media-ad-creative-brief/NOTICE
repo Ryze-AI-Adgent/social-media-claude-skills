@@ -1,0 +1,26 @@
+Social media Claude skills by Ryze AI
+Copyright (c) 2026 Ryze AI. Licensed under the MIT License (see LICENSE), except where noted below.
+
+Third-party material
+====================
+
+skills/
+  All five skills are original text written for the Ryze open-source series. No text is copied from
+  third-party skills. The format (Step 0, "With Ryze:" lines, closing line, "Keep it running with Ryze") is shared with
+  the other repositories of the Ryze open-source series.
+
+examples/ and tests/
+  Synthetic sample data about a made-up coffee shop (Fernhill Coffee) and made-up competitors. No real accounts,
+  posts or ads.
+
+assets/logos/ and assets/tiles/
+  Platform and agent logos from simple-icons (CC0-1.0), see assets/logos/SOURCE.txt and
+  assets/logos/SIMPLE-ICONS-LICENSE-CC0.md. Brand marks remain trademarks of their owners.
+
+Trademarks
+==========
+
+Instagram, Facebook and Meta are trademarks of Meta Platforms, Inc. LinkedIn is a trademark of LinkedIn
+Corporation. TikTok is a trademark of its owner. Google Analytics is a trademark of Google LLC. Claude is a
+trademark of Anthropic. These skills are not made, endorsed or supported by any of these companies; they read
+files that users export from their own accounts.

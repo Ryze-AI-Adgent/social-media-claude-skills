@@ -1,0 +1,31 @@
+Post ID,Channel,Format,Date posted,Pattern,Boosted,Age at snapshot (days),Exposure metric,Exposure,Goal action,Goal actions,Link clicks
+R01,Instagram,Reel,2026-10-02,brew-guide,no,7,Reach,4200,Saves,189,
+R02,Instagram,Reel,2026-10-07,behind-the-scenes,no,7,Reach,3800,Saves,38,
+R03,Instagram,Reel,2026-10-13,product-drop,no,7,Reach,5100,Saves,102,
+R04,Instagram,Reel,2026-10-20,brew-guide,no,7,Reach,3900,Saves,156,
+R05,Instagram,Reel,2026-10-27,behind-the-scenes,no,7,Reach,4100,Saves,41,
+R06,Instagram,Reel,2026-11-03,customer-story,no,7,Reach,3600,Saves,79,
+R07,Instagram,Reel,2026-11-10,product-drop,no,7,Reach,4500,Saves,108,
+R08,Instagram,Reel,2026-11-14,customer-story,yes,7,Reach,18000,Saves,540,
+R09,Instagram,Reel,2026-11-21,brew-guide,no,7,Reach,240,Saves,12,
+C01,Instagram,Carousel,2026-10-04,checklist,no,7,Reach,2600,Saves,130,
+C02,Instagram,Carousel,2026-10-16,checklist,no,7,Reach,2400,Saves,108,
+C03,Instagram,Carousel,2026-10-25,origin-story,no,7,Reach,2800,Saves,70,
+C04,Instagram,Carousel,2026-11-06,product-drop,no,7,Reach,3000,Saves,66,
+C05,Instagram,Carousel,2026-11-17,recipe,no,7,Reach,2500,Saves,80,
+L01,LinkedIn,Text and image,2026-10-03,event-recap,no,7,Impressions,1800,Clicks,14,14
+L02,LinkedIn,Text and image,2026-10-10,roast-data,no,7,Impressions,2100,Clicks,63,63
+L03,LinkedIn,Text and image,2026-10-17,origin-story,no,7,Impressions,1600,Clicks,30,30
+L04,LinkedIn,Text and image,2026-10-24,roast-data,no,7,Impressions,1900,Clicks,61,61
+L05,LinkedIn,Text and image,2026-10-31,event-recap,no,7,Impressions,1700,Clicks,15,15
+L06,LinkedIn,Text and image,2026-11-07,origin-story,no,7,Impressions,2000,Clicks,38,38
+L07,LinkedIn,Text and image,2026-10-09,roast-data,no,30,Impressions,5400,Clicks,170,170
+T01,TikTok,Video,2026-10-06,brew-guide,no,7,Views,9800,Profile views,98,
+T02,TikTok,Video,2026-10-19,behind-the-scenes,no,7,Views,2100,Profile views,19,
+T03,TikTok,Video,2026-11-01,product-drop,no,7,Views,4300,Profile views,41,
+T04,TikTok,Video,2026-11-15,brew-guide,no,7,Views,12500,Profile views,131,
+F01,Facebook,Link post,2026-10-05,product-drop,no,7,Reach,1500,Link clicks,30,30
+F02,Facebook,Link post,2026-10-15,recipe,no,7,Reach,1300,Link clicks,26,26
+F03,Facebook,Link post,2026-10-26,product-drop,no,7,Reach,1600,Link clicks,35,35
+F04,Facebook,Link post,2026-11-05,event-recap,no,7,Reach,1200,Link clicks,18,18
+F05,Facebook,Link post,2026-11-16,recipe,no,7,Reach,1400,Link clicks,29,29

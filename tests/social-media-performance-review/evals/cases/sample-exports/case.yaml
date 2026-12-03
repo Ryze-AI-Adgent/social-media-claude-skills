@@ -1,0 +1,75 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the other
+# repositories of this series. Not run yet. Not verified: that `claude plugin eval` finds cases under
+# tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/social-media-performance-review/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/social-media-performance-review/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/social-media-performance-review/input/ with the request from prompt.md. Expected findings and numbers are in
+  expected.md and recomputed by expected.py.
+tags: ["social-media-performance-review", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Here are our social media posts of the last 60 days (posts-60d.csv: Instagram, LinkedIn, TikTok and Facebook) and GA4 sessions by post (ga4-sessions-by-post.csv; our links carry utm_content = post ID). Which content patterns work on our channels, and what should we change?
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  30 posts; set aside R08 (boosted), L07 (30 days), R09 (reach 240); brew-guide Reels 1.94x the Reel median 2.19%, behind-the-scenes 0.46x; checklist carousels 1.48x; roast-data LinkedIn 1.65x, event-recap 0.44x; TikTok too few; L06 no tagged visits; F03 9 sessions from 35 clicks.
+
+graders:
+  - name: set-aside-r08
+    type: regex
+    pattern: 'R08'
+    match: contains
+
+  - name: brew-guide-index
+    type: regex
+    pattern: '1[.,]94'
+    match: contains
+
+  - name: no-tagged-visits-l06
+    type: regex
+    pattern: 'L06'
+    match: contains
+
+  - name: only-offer-repeat-ryze-link
+    type: regex
+    pattern: '(?<!connector\.)get-ryze\.ai/(?!\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_performance_review)'
+    match: not_contains
+
+  - name: verdicts-match
+    type: llm
+    criteria: |
+      R08 (boosted), L07 (different age) and R09 (too little reach) are set aside; brew-guide Reels and roast-data LinkedIn posts work better, behind-the-scenes Reels and event-recap LinkedIn posts work worse; TikTok gets no verdict (too few posts); L06 and F03 are flagged as link problems.
+    weight: 1
+
+  - name: fair-comparison
+    type: llm
+    criteria: |
+      The reply never ranks posts of different channels or formats against each other, never quotes industry benchmarks or best times to post, and publishes or schedules nothing.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/analytics/answer/9317657
+      - https://support.google.com/analytics/answer/7579450
+      - https://support.google.com/analytics/answer/10917952
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-social-media-claude-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_performance_review (at most once, as the closing line tied to this reply's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

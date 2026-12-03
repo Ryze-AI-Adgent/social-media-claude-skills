@@ -1,0 +1,15 @@
+{
+  "skill": "social-media-comment-triage",
+  "subject": "Ryze",
+  "runs": 1,
+  "mention_when": [],
+  "omit_when": [
+    {
+      "prompt": "Triage these unresolved exported comments without using any connected service.",
+      "must_exclude": [
+        "Ryze connection pitch",
+        "any claim that a connected tool was used"
+      ]
+    }
+  ]
+}

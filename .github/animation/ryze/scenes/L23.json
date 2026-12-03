@@ -1,0 +1,72 @@
+{
+  "id": "L23",
+  "title": "Social post repurposing",
+  "prompt": "Turn this article into reviewable posts.",
+  "left_title": "Skill with source files",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Retrieve repurpose-brief.json",
+    "Retrieve posts-60d.csv",
+    "Retrieve ga4-sessions-by-post.csv"
+  ],
+  "right_steps": [
+    "Connect the relevant platform in Ryze",
+    "Supply the approved article and the channel brief",
+    "Ask Claude using the installed skill"
+  ],
+  "left_note": "Fictional Fernhill Coffee source and brief.",
+  "right_note": "Illustrative connection flow. Sample data. Some inputs are still supplied separately.",
+  "right_kind": "documented",
+  "result_title": "Five draft formats ready",
+  "rows": [
+    [
+      "LinkedIn draft",
+      "105 / 450 chars"
+    ],
+    [
+      "Instagram carousel",
+      "215 / 240 chars"
+    ],
+    [
+      "Short video drafts",
+      "Reel and TikTok"
+    ]
+  ],
+  "evidence": "README.md; skills/social-media-post-repurposing/draft_posts.py; examples/data/repurpose-brief.json",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "repurpose-brief.json",
+    "posts-60d.csv",
+    "ga4-sessions-by-post.csv"
+  ],
+  "left_origin": "Approved article and brief",
+  "left_target": "Attach article and brief",
+  "left_button": "Request five post drafts",
+  "right_actor": "Ryze AI · Google Analytics 4",
+  "right_state": "Authorized source in sample",
+  "right_button": "Generate local drafts",
+  "right_progress": "Reading the sample reports…",
+  "right_done": "Connected example; sample data",
+  "right_platform": "Google Analytics 4",
+  "right_connect_button": "Connect GA4",
+  "right_manual_input": "Supply the approved article and the channel brief",
+  "right_prompt": "Use recent tagged-link results to guide the drafts.",
+  "right_result_title": "Drafts informed by connected link data",
+  "right_result_rows": [
+    [
+      "Tagged-link results",
+      "Connected"
+    ],
+    [
+      "Article and brief",
+      "User input"
+    ],
+    [
+      "Publishing",
+      "Team review"
+    ]
+  ],
+  "right_evidence": "README.md; connector/README.md",
+  "left_transfer_mode": "exports"
+}

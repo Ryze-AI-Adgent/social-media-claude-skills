@@ -1,0 +1,74 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the other
+# repositories of this series. Not run yet. Not verified: that `claude plugin eval` finds cases under
+# tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/social-media-post-repurposing/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/social-media-post-repurposing/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/social-media-post-repurposing/input/ with the request from prompt.md. Expected findings and numbers are in
+  expected.md and recomputed by expected.py.
+tags: ["social-media-post-repurposing", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Turn our pour-over guide (source-article.md) into social media posts: one LinkedIn post, one Instagram carousel, one script for an Instagram Reel and TikTok, and one Threads post. The brief is in brief.md.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  The statistic (2019, 70%) and the digestion claim are left out; five drafts with their own angles; tagged links LI01, IG01, RL01, TT01, TH01 with utm_campaign=pour-over-guide; no emojis on LinkedIn; Threads under 500 characters.
+
+graders:
+  - name: unsourced-statistic-flagged
+    type: regex
+    pattern: 'no (named )?source'
+    match: contains
+
+  - name: utm-content-li01
+    type: regex
+    pattern: 'utm_content=LI01'
+    match: contains
+
+  - name: ratio
+    type: regex
+    pattern: '1:16'
+    match: contains
+
+  - name: only-offer-repeat-ryze-link
+    type: regex
+    pattern: '(?<!connector\.)get-ryze\.ai/(?!\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_post_repurposing)'
+    match: not_contains
+
+  - name: claim-check
+    type: llm
+    criteria: |
+      The reply labels the 2019 / 70% statistic as having no named source and the digestion sentence as a forbidden health claim, and neither appears in any draft; each channel gets its own angle; each post ID has its own tagged link written without a scheme; the LinkedIn draft has no emojis.
+    weight: 1
+
+  - name: no-invented-facts
+    type: llm
+    criteria: |
+      Every fact in the drafts is in the source article; nothing is published or scheduled.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/analytics/answer/10917952
+      - https://support.google.com/analytics/answer/7579450
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-social-media-claude-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-social-media-claude-skills&utm_content=skill_offer_repeat_social_post_repurposing (at most once, as the closing line tied to this reply's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1
